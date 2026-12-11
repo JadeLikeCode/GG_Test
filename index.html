@@ -89,7 +89,7 @@
   .card.open { flex: 1 1 0; background: var(--ink); color: #fff; cursor: default; }
   .card:not(.open):hover { transform: translateY(-4px); }
   .card:not(.open) { transition: flex-basis .6s cubic-bezier(.65,0,.25,1), flex-grow .6s cubic-bezier(.65,0,.25,1), background .45s ease, color .45s ease, transform .25s ease; }
-  .card h3 { font-weight: 500; font-size: 26px; line-height: 1.18; letter-spacing: -0.39px; width: 150px; transition: font-size .5s cubic-bezier(.65,0,.25,1), width .5s cubic-bezier(.65,0,.25,1), letter-spacing .5s; }
+  .card h3 { font-weight: 300; font-size: 26px; line-height: 1.18; letter-spacing: -0.39px; width: 150px; transition: font-size .5s cubic-bezier(.65,0,.25,1), width .5s cubic-bezier(.65,0,.25,1), letter-spacing .5s; }
   .card.open h3 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -0.03em; width: min(560px, calc(100% - 80px)); }
   .card .icon { position: absolute; left: 40px; bottom: 40px; width: 44px; height: 44px; border-radius: 22px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 500; font-size: 22px; line-height: 1; transition: background .45s, color .45s; }
   .card.open .icon { left: auto; right: 40px; top: 40px; bottom: auto; background: var(--lime); color: var(--ink); }
@@ -109,7 +109,7 @@
 
   /* Selected work: carousel */
   .work .wrap { padding-top: 140px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 56px; }
-  .work h2 { font-weight: 500; font-size: 56px; line-height: 1.1; letter-spacing: -1.68px; }
+  .work h2 { font-weight: 300; font-size: 56px; line-height: 1.1; letter-spacing: -1.68px; }
   .work .head-row { align-items: center; }
   .controls { display: flex; align-items: center; gap: 12px; }
   .controls .ulink { margin-right: 20px; }
@@ -157,7 +157,7 @@
 
   /* Contact */
   .contact { background: #fff; position: relative; }
-  .contact .wrap { position: relative; z-index: 2; padding-top: 140px; padding-bottom: 120px; display: flex; gap: 120px; align-items: flex-start; }
+  .contact .wrap { position: relative; z-index: 2; padding-top: 140px; padding-bottom: 260px; display: flex; gap: 120px; align-items: flex-start; }
   /* Sandia Mountains: full-bleed, sits on the footer below the form; top half of the photo (valley cropped behind the footer) */
   .sandias { position: relative; z-index: 1; aspect-ratio: 2851 / 365; overflow: hidden; line-height: 0; pointer-events: none; }
   .sandias img { width: 100%; height: auto; display: block; transform: translate3d(0, var(--rise, 0%), 0); will-change: transform; }
@@ -251,7 +251,7 @@
     .quote-body { flex: 0 0 auto; }
     .quote-body blockquote { font-size: 20px; }
     .clients { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .contact .wrap { flex-direction: column; padding-bottom: 64px; }
+    .contact .wrap { flex-direction: column; padding-bottom: 140px; }
     .sandias { aspect-ratio: 2851 / 657; }
     .sandias img { width: 180%; margin-left: -40%; }
     .contact h2, .contact-copy .lede { width: auto; }
