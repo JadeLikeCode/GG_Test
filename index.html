@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Good Growth — Strategy & design partner for startups</title>
+<title>Good Growth — Strategy and design partner for companies ready to scale</title>
+<meta name="description" content="A founder-led studio in Albuquerque helping companies build the clarity, visibility, and momentum to match their ambitions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M0 0H48V48H0z%22 fill=%22%23131316%22/%3E%3Cpath d=%22M31.9 10.44L10.44 37.56H16.1L37.56 10.44z%22 fill=%22%23F1FF72%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,102 +19,148 @@
     --periwinkle: #7c8cf7;
     --pad: 75px;    /* nav, hero, footer — matches live site */
     --inset: 105px; /* content sections — live site insets an extra 30px */
+    --nav-h: 128px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  /* Anchored sections stop just below the sticky nav (its compact, scrolled height) */
+  /* Anchored sections stop just below the fixed nav (its compact, scrolled height) */
   section[id], header[id] { scroll-margin-top: 84px; }
-  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-top: var(--nav-h); }
   a { color: inherit; text-decoration: none; }
   img { display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   .wrap { padding-left: var(--pad); padding-right: var(--pad); }
 
   /* Buttons + links */
-  .btn { display: inline-flex; align-items: center; background: var(--ink); color: var(--lime); border-radius: 999px; font-weight: 500; line-height: 1.4; border: 0; cursor: pointer; font-family: inherit; transition: transform .25s ease, background .25s ease, color .25s ease; }
+  .btn { display: inline-flex; align-items: center; background: var(--ink); color: var(--lime); border-radius: 999px; font-weight: 500; line-height: 1.4; border: 0; cursor: pointer; font-family: inherit; transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease; }
   .btn:hover { background: var(--lime); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
   .btn:active { transform: scale(.97); }
+  .btn.lime { background: var(--lime); color: var(--ink); }
+  .btn.lime:hover { background: #fff; color: var(--ink); box-shadow: none; }
   .ulink { font-weight: 500; font-size: 16px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; transition: opacity .2s; }
   .ulink:hover { opacity: .6; }
 
-  /* Nav */
-  /* Fixed (not sticky) so the nav shrinking on scroll never shifts the page content */
-  :root { --nav-h: 128px; }
-  body { padding-top: var(--nav-h); }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); transition: box-shadow .3s; }
-  nav.scrolled { box-shadow: 0 1px 0 rgba(19,19,22,.08); }
+  /* Nav (fixed, so it shrinking on scroll never shifts the page content) */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--ink); color: #fff; transition: box-shadow .3s; }
+  nav.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; transition: padding .3s; }
   nav.scrolled .wrap { padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand span { font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -0.2px; white-space: nowrap; }
   nav .links { display: flex; gap: 36px; align-items: center; }
   nav .links > a:not(.btn) { font-weight: 400; font-size: 16px; line-height: 1.4; position: relative; }
-  nav .links > a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  nav .links > a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
   nav .links > a:not(.btn):hover::after { transform: scaleX(1); }
   nav .btn { padding: 12px 22px; font-size: 15px; }
   .logo-mark { width: 48px; height: 48px; display: block; }
 
-  /* Hero */
-  /* Hero fills the viewport below the nav; square sized in JS to the hero height, right edge on the page margin. */
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--anim, 420px); column-gap: 80px; align-items: center; min-height: calc(100vh - var(--nav-h, 128px)); min-height: calc(100svh - var(--nav-h, 128px)); padding-top: 56px; padding-bottom: 56px; }
+  /* Hero — all black. Fills the viewport below the nav; square sized in JS. */
+  .hero { background: var(--ink); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--anim, 420px); column-gap: 80px; align-items: center; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-top: 56px; padding-bottom: 56px; }
   .hero h1 { font-weight: 300; font-size: clamp(48px, 4vw, 80px); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
   .hero .sub { padding-top: 56px; display: flex; flex-direction: column; gap: 32px; }
-  .hero .sub p { font-weight: 300; font-size: 22px; line-height: 1.5; color: var(--grey); max-width: 520px; }
+  .hero .sub p { font-weight: 300; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 520px; }
   .hero .ctas { display: flex; gap: 16px; align-items: center; }
   .hero .btn { padding: 18px 28px; font-size: 16px; }
 
-  /* Logo animation (Lottie: yellow trajectory becomes slash) */
-  .logo-anim { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: #fff; }
+  /* Logo animation: jagged line chart draws up, then straightens into the slash */
+  .logo-anim { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; cursor: pointer; }
   .logo-anim svg { display: block; width: 100%; height: 100%; }
-  .logo-anim { cursor: pointer; }
 
-  /* Capabilities flood (parallax rows) */
+  /* Paths to growth (parallax rows) */
   .flood { background: var(--lime); padding: 72px 0 96px; overflow: hidden; }
-  .flood .label { padding: 0 0 40px var(--inset); font-weight: 400; font-size: 20px; line-height: 1.4;}
+  .flood .label { padding: 0 0 40px var(--inset); font-weight: 400; font-size: 20px; line-height: 1.4; }
   .row { height: 200px; position: relative; }
   .marquee { position: absolute; top: 16px; left: 0; display: flex; gap: 36px; align-items: center; white-space: nowrap; line-height: 1; will-change: transform; }
   .marquee .small { font-weight: 300; font-size: 56px; letter-spacing: -1.12px; }
   .marquee .big { font-weight: 500; font-size: 168px; letter-spacing: -6.72px; }
 
-  /* Capabilities + logos */
+  /* Capabilities: card accordion + logos */
   .caps { background: var(--cream); }
-  .caps .wrap, .work .wrap, .contact .wrap { padding-left: var(--inset); padding-right: var(--inset); }
-  .caps .wrap { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 96px; }
+  .caps .wrap, .work .wrap, .contact .wrap, .quotes .wrap { padding-left: var(--inset); padding-right: var(--inset); }
+  .caps .wrap { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 80px; }
   .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .caps h2 { font-weight: 300; font-size: 48px; line-height: 1.2; letter-spacing: -0.48px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .eyebrow { font-weight: 500; font-size: 15px; letter-spacing: 0.9px; line-height: 1.4; }
-  .col .eyebrow { border-bottom: 1.5px solid var(--ink); padding-bottom: 16px; margin-bottom: 24px; }
-  .col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .col li { font-weight: 300; font-size: 40px; line-height: 1.15; letter-spacing: -0.8px; transition: transform .25s ease; }
-  .col li:hover { transform: translateX(8px); }
-  .garden { border-top: 1px solid var(--ink); padding-top: 48px; display: flex; flex-direction: column; gap: 32px; }
+
+  .cards { display: flex; gap: 12px; height: 580px; }
+  .card { position: relative; flex: 0 0 232px; min-width: 0; border-radius: 24px; padding: 40px; overflow: hidden; text-align: left; display: flex; flex-direction: column; justify-content: space-between; background: #fff; color: var(--ink); transition: flex-basis .6s cubic-bezier(.65,0,.25,1), flex-grow .6s cubic-bezier(.65,0,.25,1), background .45s ease, color .45s ease; }
+  .card[data-tone="lime"] { background: var(--lime); }
+  .card[data-tone="white"] { background: #fff; }
+  .card.open { flex: 1 1 0; background: var(--ink); color: #fff; cursor: default; }
+  .card:not(.open):hover { transform: translateY(-4px); }
+  .card:not(.open) { transition: flex-basis .6s cubic-bezier(.65,0,.25,1), flex-grow .6s cubic-bezier(.65,0,.25,1), background .45s ease, color .45s ease, transform .25s ease; }
+  .card h3 { font-weight: 500; font-size: 26px; line-height: 1.18; letter-spacing: -0.39px; width: 150px; transition: font-size .5s cubic-bezier(.65,0,.25,1), width .5s cubic-bezier(.65,0,.25,1), letter-spacing .5s; }
+  .card.open h3 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -0.03em; width: min(560px, calc(100% - 80px)); }
+  .card .icon { position: absolute; left: 40px; bottom: 40px; width: 44px; height: 44px; border-radius: 22px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 500; font-size: 22px; line-height: 1; transition: background .45s, color .45s; }
+  .card.open .icon { left: auto; right: 40px; top: 40px; bottom: auto; background: var(--lime); color: var(--ink); }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+  .card.open ul { opacity: 1; transform: none; transition: opacity .45s ease .35s, transform .45s ease .35s; pointer-events: auto; }
+  .card li { display: flex; gap: 14px; align-items: baseline; font-weight: 300; font-size: 24px; line-height: 1.3; min-width: 420px; }
+  .card li::before { content: ''; flex: 0 0 14px; height: 2px; background: var(--lime); transform: translateY(-7px); }
+
+  .garden { padding-top: 48px; display: flex; flex-direction: column; gap: 32px; }
+  .garden .label { font-weight: 400; font-size: 20px; line-height: 1.4; }
   .logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .logos div { height: 120px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 28px; letter-spacing: -0.84px; }
+  .logos > * { height: 120px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 28px; letter-spacing: -0.84px; }
+  .logos a { transition: opacity .2s; }
+  .logos a::after { content: '↗'; font-weight: 400; font-size: 16px; letter-spacing: 0; opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s, transform .2s; }
+  .logos a:hover::after { opacity: 1; transform: none; }
   .logos .placeholder { color: var(--muted); }
 
-  /* Selected work */
-  .work .wrap { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 120px; }
-  .work h2 { font-weight: 300; font-size: 56px; line-height: 1.1; letter-spacing: -1.68px; }
-  .project { display: flex; gap: 80px; align-items: center; }
-  .project .img { width: 62%; aspect-ratio: 800 / 560; flex-shrink: 0; overflow: hidden; }
-  .project .img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .project:hover .img img { transform: scale(1.12); }
-  .project.in .img img { transform: scale(1); }
-  .project.in:hover .img img { transform: scale(1.04); }
-  .blurb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-  .blurb .heading { display: flex; flex-direction: column; gap: 12px; }
-  .blurb .tags { font-weight: 400; font-size: 15px; line-height: 1.4; color: var(--grey); }
-  .blurb h3 { font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; }
-  .quote { border-left: 3px solid var(--periwinkle); padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .quote p { font-weight: 400; font-size: 18px; line-height: 1.45; }
-  .quote cite { font-style: normal; font-size: 14px; line-height: 1.4; color: var(--grey); }
+  /* Selected work: carousel */
+  .work .wrap { padding-top: 140px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 56px; }
+  .work h2 { font-weight: 500; font-size: 56px; line-height: 1.1; letter-spacing: -1.68px; }
+  .work .head-row { align-items: center; }
+  .controls { display: flex; align-items: center; gap: 12px; }
+  .controls .ulink { margin-right: 20px; }
+  .arrow { width: 52px; height: 52px; border-radius: 26px; display: grid; place-items: center; font-size: 20px; font-weight: 500; border: 1.5px solid var(--ink); transition: background .2s, color .2s, opacity .2s; }
+  .arrow.next { background: var(--ink); color: var(--lime); }
+  .arrow:hover:not(:disabled) { background: var(--lime); color: var(--ink); }
+  .arrow:disabled { opacity: .3; cursor: default; }
+  .track { display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; margin-right: calc(-1 * var(--inset)); padding-right: var(--inset); scroll-padding-left: 0; }
+  .track::-webkit-scrollbar { display: none; }
+  .case { flex: 0 0 clamp(280px, 42vw, 600px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 32px; }
+  .case .img { aspect-ratio: 600 / 440; overflow: hidden; background: var(--cream); }
+  .case .img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .case:hover .img img { transform: scale(1.04); }
+  .case .heading { display: flex; flex-direction: column; gap: 12px; }
+  .case .tags { font-weight: 400; font-size: 15px; line-height: 1.4; color: var(--grey); }
+  .case h3 { font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; }
+  .case .ulink { align-self: flex-start; }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dots button { width: 10px; height: 10px; border-radius: 5px; background: var(--muted); transition: width .3s ease, background .3s ease; }
+  .dots button.on { width: 32px; background: var(--ink); }
+
+  /* Testimonials */
+  .quotes { background: var(--cream); }
+  .quotes .wrap { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 64px; }
+  .quotes h2 { font-weight: 300; font-size: 40px; line-height: 1.05; letter-spacing: -0.8px; }
+  .quote-row { display: flex; justify-content: flex-end; gap: 80px; align-items: flex-start; }
+  .quote-logo { flex: 0 0 156px; display: flex; justify-content: flex-end; padding-top: 8px; }
+  .quote-logo span { width: 96px; height: 96px; border-radius: 50%; background: #dcdcdc; display: grid; place-items: center; font-weight: 500; font-size: 15px; color: var(--grey); text-align: center; padding: 8px; transition: opacity .3s; }
+  .quote-body { flex: 0 1 820px; min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+  .quote-body blockquote { font-weight: 400; font-size: 24px; line-height: 1.45; max-width: 760px; min-height: 2.9em; transition: opacity .3s ease, transform .3s ease; }
+  .quote-body blockquote.out { opacity: 0; transform: translateY(8px); }
+  .q-arrows { display: flex; gap: 24px; font-weight: 300; font-size: 20px; line-height: 1.4; }
+  .q-arrows button { color: var(--ink); transition: color .2s; }
+  .q-arrows button:disabled { color: #89898a; cursor: default; }
+  .selector { display: flex; flex-direction: column; gap: 20px; }
+  .progress { position: relative; height: 2px; }
+  .progress::before { content: ''; position: absolute; left: 0; right: 0; top: 0.5px; height: 1px; background: var(--muted); }
+  .progress i { position: absolute; left: 0; top: 0; height: 2px; width: 25%; background: var(--periwinkle); transition: transform .45s cubic-bezier(.65,0,.25,1); }
+  .clients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .clients button { text-align: left; display: flex; flex-direction: column; gap: 4px; color: var(--muted); line-height: 1.4; transition: color .25s; }
+  .clients button:hover { color: var(--grey); }
+  .clients button.on { color: var(--ink); }
+  .clients b { font-weight: 600; font-size: 14px; }
+  .clients span { font-size: 13px; }
 
   /* Contact */
-  .contact { background: var(--cream); position: relative; }
-  .contact .wrap { position: relative; z-index: 2; }
-  /* Sandia Mountains: full-bleed, sits on the footer, peaks rise up behind the bottom of the form */
-  /* Shows the top half of the photo (ridge + upper slopes); the valley is cropped off behind the footer */
-  .sandias { position: relative; z-index: 1; margin-top: calc(-0.022 * 100vw); aspect-ratio: 2851 / 365; overflow: hidden; line-height: 0; pointer-events: none; }
+  .contact { background: #fff; position: relative; }
+  .contact .wrap { position: relative; z-index: 2; padding-top: 140px; padding-bottom: 120px; display: flex; gap: 120px; align-items: flex-start; }
+  /* Sandia Mountains: full-bleed, sits on the footer below the form; top half of the photo (valley cropped behind the footer) */
+  .sandias { position: relative; z-index: 1; aspect-ratio: 2851 / 365; overflow: hidden; line-height: 0; pointer-events: none; }
   .sandias img { width: 100%; height: auto; display: block; transform: translate3d(0, var(--rise, 0%), 0); will-change: transform; }
-  .contact .wrap { padding-top: 140px; padding-bottom: 48px; display: flex; gap: 120px; align-items: flex-start; }
   .contact-copy { display: flex; flex-direction: column; gap: 24px; flex-shrink: 0; }
   .contact h2 { font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2.16px; width: 480px; }
   .contact-copy .lede { font-weight: 300; font-size: 20px; line-height: 1.5; color: var(--grey); width: 460px; }
@@ -127,7 +174,7 @@
   .field:focus-within::after { transform: scaleX(1); }
   .field input, .field select, .field textarea { width: 100%; background: transparent; border: 0; outline: 0; font: 400 16px/1.4 'Inter', sans-serif; color: var(--ink); padding: 0 0 14px; resize: none; }
   .field input::placeholder, .field textarea::placeholder { color: var(--grey); }
-  .field select { appearance: none; cursor: pointer; color: var(--grey); }
+  .field select { appearance: none; cursor: pointer; color: var(--grey); padding-right: 24px; }
   .field select.chosen { color: var(--ink); }
   .field.select::before { content: '↓'; position: absolute; right: 0; top: 0; color: var(--grey); pointer-events: none; }
   .field textarea { height: 116px; }
@@ -142,9 +189,9 @@
   footer .wrap { padding-top: 56px; padding-bottom: 56px; display: flex; justify-content: space-between; align-items: center; }
   .wordmark { color: var(--lime); font-weight: 500; font-size: 44px; letter-spacing: -0.44px; line-height: .95; }
   .foot-links { display: flex; flex-direction: column; gap: 20px; align-items: flex-end; }
-  .foot-links nav { all: unset; display: flex; gap: 32px; }
-  .foot-links nav a { color: #fff; font-weight: 400; font-size: 16px; line-height: 1.4; transition: color .2s; }
-  .foot-links nav a:hover { color: var(--lime); }
+  .foot-links .fnav { display: flex; gap: 32px; }
+  .foot-links .fnav a { color: #fff; font-weight: 400; font-size: 16px; line-height: 1.4; transition: color .2s; }
+  .foot-links .fnav a:hover { color: var(--lime); }
   .foot-links small { color: var(--muted); font-size: 15px; line-height: 1.4; }
 
   /* Reveal */
@@ -157,46 +204,66 @@
     .hero .wrap { column-gap: 56px; }
     .contact .wrap { gap: 64px; }
     .contact h2, .contact-copy .lede { width: 360px; }
+    .card { flex-basis: 180px; padding: 32px; }
+    .card .icon { left: 32px; bottom: 32px; }
+    .card.open .icon { right: 32px; top: 32px; }
+    .card h3 { font-size: 22px; width: 120px; }
+    .card li { font-size: 20px; min-width: 340px; }
+    .quote-row { gap: 48px; }
   }
   @media (max-width: 860px) {
-    :root { --pad: 24px; --inset: 24px; }
+    :root { --pad: 24px; --inset: 24px; --nav-h: 88px; }
     nav .links > a:not(.btn) { display: none; }
-    :root { --nav-h: 88px; }
     nav .wrap { padding-top: 20px; padding-bottom: 20px; }
+    .brand span { font-size: 18px; }
     .hero .wrap { grid-template-columns: 1fr; row-gap: 40px; min-height: 0; padding-top: 40px; padding-bottom: 80px; }
-    .logo-anim { order: -1; }
+    .logo-anim { order: -1; width: 160px; }
     .hero h1 { font-size: 46px; }
     .hero .sub p { font-size: 18px; }
-    .logo-anim { width: 160px; }
     .row { height: 110px; }
     .marquee { gap: 20px; }
     .marquee .big { font-size: 92px; letter-spacing: -3.6px; }
     .marquee .small { font-size: 30px; }
     .flood .label { font-size: 16px; }
-    .caps .wrap, .work .wrap, .contact .wrap { padding-top: 88px; padding-bottom: 88px; gap: 64px; }
+    .caps .wrap, .work .wrap, .contact .wrap, .quotes .wrap { padding-top: 88px; padding-bottom: 88px; gap: 48px; }
     .head-row { flex-direction: column; align-items: flex-start; }
+    .work .head-row { align-items: flex-start; }
     .caps h2 { font-size: 34px; }
-    .cols { grid-template-columns: 1fr; gap: 48px; }
-    .col li { font-size: 30px; }
+    /* Cards stack vertically on phones */
+    .cards { flex-direction: column; height: auto; }
+    .card, .card.open { flex: 0 0 auto; padding: 28px; }
+    .card { min-height: 100px; }
+    .card h3, .card.open h3 { font-size: 24px; width: calc(100% - 60px); }
+    .card.open h3 { font-size: 32px; }
+    .card .icon, .card.open .icon { left: auto; right: 24px; top: 24px; bottom: auto; }
+    .card ul { display: none; }
+    .card.open ul { display: flex; margin-top: 32px; }
+    .card li { font-size: 18px; min-width: 0; }
     .logos { grid-template-columns: repeat(2, 1fr); }
-    .logos div { height: 80px; font-size: 22px; }
+    .logos > * { height: 80px; font-size: 22px; }
     .work h2 { font-size: 40px; }
-    .project, .project.rev { flex-direction: column; align-items: stretch; gap: 32px; }
-    .project.rev .img { order: -1; }
-    .project .img { width: 100%; }
-    .contact .wrap { flex-direction: column; }
-    .contact .wrap { padding-bottom: 32px; }
-    .sandias { margin-top: -16px; aspect-ratio: 2851 / 657; }
+    .case { flex-basis: 82vw; }
+    .case h3 { font-size: 30px; }
+    .quotes h2 { font-size: 32px; }
+    .quote-row { flex-direction: column; gap: 32px; }
+    .quote-logo { flex: 0 0 auto; justify-content: flex-start; }
+    .quote-logo span { width: 72px; height: 72px; font-size: 13px; }
+    .quote-body { flex: 0 0 auto; }
+    .quote-body blockquote { font-size: 20px; }
+    .clients { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .contact .wrap { flex-direction: column; padding-bottom: 64px; }
+    .sandias { aspect-ratio: 2851 / 657; }
     .sandias img { width: 180%; margin-left: -40%; }
     .contact h2, .contact-copy .lede { width: auto; }
     .contact h2 { font-size: 56px; }
     .name-row { flex-direction: column; gap: 36px; }
     footer .wrap { flex-direction: column; align-items: flex-start; gap: 32px; }
     .foot-links { align-items: flex-start; }
-    .foot-links nav { flex-wrap: wrap; gap: 20px; }
+    .foot-links .fnav { flex-wrap: wrap; gap: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
+    .card, .card h3, .card ul, .track { transition: none !important; scroll-behavior: auto; }
   }
 </style>
 </head>
@@ -204,24 +271,28 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#" id="homeLink" aria-label="Good Growth home"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Good Growth"><path d="M0 0H48V48H0V0Z" fill="#131316"/><path d="M31.9002 10.4352L10.4352 37.5627H16.0998L37.5627 10.4352H31.9002Z" fill="#F1FF72"/></svg></a>
+    <a href="#" id="homeLink" class="brand" aria-label="Good Growth home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M31.9002 10.4352L10.4352 37.5627H16.0998L37.5627 10.4352H31.9002Z" fill="#F1FF72"/></svg>
+      <span>Good Growth</span>
+    </a>
     <div class="links">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a class="btn" href="#contact">Work with us</a>
+      <a href="#" data-todo="about-page">About</a>
+      <a class="btn lime" href="#contact">Work with us</a>
     </div>
   </div>
 </nav>
 
+<!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>The strategy and design partner for startups ready to be&nbsp;seen.</h1>
+      <h1>Strategy and design partner for companies ready to&nbsp;scale.</h1>
       <div class="sub">
-        <p>A founder-led studio in Albuquerque helping early-stage companies get aligned, get seen and get moving, from the first strategy session to launch.</p>
+        <p>A founder-led studio in Albuquerque helping companies build the clarity, visibility, and momentum to match their ambitions.</p>
         <div class="ctas">
-          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn lime" href="#contact">Start a project</a>
           <a class="ulink" href="#work">See the work →</a>
         </div>
       </div>
@@ -229,7 +300,6 @@
     <div class="logo-anim" id="logoAnim" role="img" aria-label="Good Growth logo: a rising line chart becomes the slash" title="Click to replay">
       <svg viewBox="0 0 1000 1000" aria-hidden="true">
         <defs><clipPath id="ggBand"><rect x="0" y="217.4" width="1000" height="565.16"/></clipPath></defs>
-        <rect id="ggBlack" width="1000" height="1000" fill="#131316"/>
         <g clip-path="url(#ggBand)">
           <polyline id="ggLine" fill="none" stroke="#F1FF72" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/>
         </g>
@@ -238,97 +308,135 @@
   </div>
 </header>
 
-<section class="flood" id="services" aria-label="This is how we grow brands">
-  <p class="label">This is how we grow brands</p>
+<!-- ============ OUR PATHS TO GROWTH ============ -->
+<section class="flood" aria-label="Our paths to growth">
+  <p class="label">Our paths to growth</p>
   <div class="row"><div class="marquee" data-dir="-1" data-offset="-420" data-small="get aligned" data-big="STRATEGY"></div></div>
   <div class="row"><div class="marquee" data-dir="1"  data-offset="-900" data-small="get seen" data-big="BRAND + MESSAGING"></div></div>
-  <div class="row"><div class="marquee" data-dir="-1" data-offset="-260" data-small="get moving" data-big="CAMPAIGNS + WEBSITES"></div></div>
+  <div class="row"><div class="marquee" data-dir="-1" data-offset="-260" data-small="get moving" data-big="MARKETING MATERIALS"></div></div>
 </section>
 
-<section class="caps" id="about">
+<!-- ============ CAPABILITIES ============ -->
+<section class="caps" id="services">
   <div class="wrap">
     <div class="head-row reveal">
       <h2>Work that changes your trajectory.</h2>
       <a class="ulink" href="#contact">Work with us →</a>
     </div>
-    <div class="cols">
-      <div class="col reveal">
-        <p class="eyebrow">GET ALIGNED</p>
-        <ul><li>Business strategy</li><li>Facilitation</li><li>Sales enablement</li><li>Employer branding</li><li>Investor materials</li></ul>
-      </div>
-      <div class="col reveal">
-        <p class="eyebrow">GET SEEN</p>
-        <ul><li>Brand identity</li><li>Messaging</li><li>Campaigns</li><li>Content</li><li>Sales collateral</li></ul>
-      </div>
-      <div class="col reveal">
-        <p class="eyebrow">GET MOVING</p>
-        <ul><li>Websites</li><li>Social</li><li>Marketing plans</li><li>Campaign execution</li><li>Ongoing support</li></ul>
-      </div>
+
+    <!-- Card accordion: click a card to open it. Edit titles and bullets here. -->
+    <div class="cards reveal" id="cards">
+      <button class="card open" type="button" aria-expanded="true">
+        <h3>Sales Strategy &amp; Growth Planning</h3>
+        <span class="icon" aria-hidden="true">–</span>
+        <ul>
+          <li>Growth paths and priority customers</li>
+          <li>Offerings and service menus</li>
+          <li>Sales enablement</li>
+          <li>Marketing and content strategy</li>
+          <li>Investor and stakeholder decks</li>
+        </ul>
+      </button>
+      <button class="card" type="button" aria-expanded="false">
+        <h3>Brand Strategy &amp; Identity</h3>
+        <span class="icon" aria-hidden="true">+</span>
+        <ul>
+          <li>Brand strategy and positioning</li>
+          <li>Messaging and brand voice</li>
+          <li>Logo and visual identity design</li>
+          <li>Brand guidelines and design systems</li>
+        </ul>
+      </button>
+      <button class="card" type="button" aria-expanded="false">
+        <h3>Sales &amp; Marketing Execution</h3>
+        <span class="icon" aria-hidden="true">+</span>
+        <ul>
+          <li>Websites and landing pages</li>
+          <li>Sales and pitch decks</li>
+          <li>One-pagers, case studies and explainers</li>
+          <li>Lead generation campaigns across email, social and search</li>
+          <li>Launch and event materials</li>
+        </ul>
+      </button>
     </div>
+
     <div class="garden reveal">
-      <p class="eyebrow">TRUSTED BY FOUNDERS AND TEAMS AT</p>
+      <p class="label">Trusted by founders and teams at</p>
+      <!-- Swap each name for a logo <img> when the files are ready; links open the client's site -->
       <div class="logos">
-        <div>Personified</div><div>Bee Clean</div><div>NMT</div>
-        <div class="placeholder">Client name</div><div class="placeholder">Client name</div>
+        <a href="https://personified.tech" target="_blank" rel="noopener">Personified</a>
+        <a href="#" data-todo="bee-clean-url" target="_blank" rel="noopener">Bee Clean</a>
+        <a href="https://nmtransload.com" target="_blank" rel="noopener">NMT</a>
+        <div class="placeholder">Client name</div>
+        <div class="placeholder">Client name</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ SELECTED WORK (carousel) ============ -->
 <section class="work" id="work">
   <div class="wrap">
     <div class="head-row reveal">
       <h2>Selected work</h2>
-      <a class="ulink" href="#work">All work →</a>
+      <div class="controls">
+        <a class="ulink" href="#work">All work →</a>
+        <button class="arrow prev" type="button" aria-label="Previous project">←</button>
+        <button class="arrow next" type="button" aria-label="Next project">→</button>
+      </div>
     </div>
-
-    <article class="project reveal">
-      <div class="img"><img src="assets/personified.png" alt="Personified Brand illustration: people sitting on a blue padlock with the Personified mark"></div>
-      <div class="blurb">
+    <div class="track reveal" id="track">
+      <article class="case">
+        <div class="img"><img src="assets/personified.png" alt="Personified Brand illustration: people sitting on a blue padlock with the Personified mark"></div>
         <div class="heading">
           <p class="tags">Web Design · Branding · Marketing</p>
           <h3>Personified Brand</h3>
         </div>
         <a class="ulink" href="#">View case study →</a>
-        <blockquote class="quote">
-          <p>“We engaged Lindsay and Good Growth at a critical inflection point for our business, and we started seeing results within weeks.”</p>
-          <cite>Mike Marotti, CEO, Personified</cite>
-        </blockquote>
-      </div>
-    </article>
-
-    <article class="project rev reveal">
-      <div class="blurb">
+      </article>
+      <article class="case">
+        <div class="img"><img src="assets/beeclean.png" alt="Bee Clean beeswax hand sanitizer packaging with honeycomb and lavender"></div>
         <div class="heading">
           <p class="tags">Asset Creation · Marketing · Design</p>
           <h3>Bee Clean</h3>
         </div>
         <a class="ulink" href="#">View case study →</a>
-        <blockquote class="quote">
-          <p>“[Placeholder client quote about what changed for the business. One or two sentences.]”</p>
-          <cite>[Name, Title], Bee Clean</cite>
-        </blockquote>
-      </div>
-      <div class="img"><img src="assets/beeclean.png" alt="Bee Clean beeswax hand sanitizer packaging with honeycomb and lavender"></div>
-    </article>
-
-    <article class="project reveal">
-      <div class="img"><img src="assets/nmt.png" alt="NMT website shown on a laptop"></div>
-      <div class="blurb">
+      </article>
+      <article class="case">
+        <div class="img"><img src="assets/nmt.png" alt="NMT website shown on a laptop"></div>
         <div class="heading">
           <p class="tags">Web Design · Development</p>
           <h3>NMT</h3>
-          <a class="ulink" href="#">View case study →</a>
         </div>
-        <blockquote class="quote">
-          <p>“[Placeholder client quote about what changed for the business. One or two sentences.]”</p>
-          <cite>[Name, Title], NMT</cite>
-        </blockquote>
-      </div>
-    </article>
+        <a class="ulink" href="#">View case study →</a>
+      </article>
+    </div>
+    <div class="dots" id="dots" aria-label="Choose a project"></div>
   </div>
 </section>
 
+<!-- ============ TESTIMONIALS ============ -->
+<section class="quotes" id="testimonials">
+  <div class="wrap">
+    <h2 class="reveal">What our clients say</h2>
+    <div class="quote-row reveal">
+      <div class="quote-logo"><span id="qLogo">Personified</span></div>
+      <div class="quote-body">
+        <blockquote id="qText"></blockquote>
+        <div class="q-arrows">
+          <button type="button" id="qPrev" aria-label="Previous testimonial">←</button>
+          <button type="button" id="qNext" aria-label="Next testimonial">→</button>
+        </div>
+        <div class="selector">
+          <div class="progress"><i id="qBar"></i></div>
+          <div class="clients" id="qClients"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-copy reveal">
@@ -346,11 +454,11 @@
       <div class="field"><input name="company" placeholder="Company" aria-label="Company"></div>
       <div class="field select">
         <select name="need" aria-label="What do you need?">
-          <option value="" selected>What do you need? (Strategy / Branding / Website / Campaigns / Not sure yet)</option>
-          <option>Strategy</option><option>Branding</option><option>Website</option><option>Campaigns</option><option>Not sure yet</option>
+          <option value="" selected>What do you need? (Strategy / Branding / Website / Marketing collateral / Not sure yet)</option>
+          <option>Strategy</option><option>Branding</option><option>Website</option><option>Marketing collateral</option><option>Not sure yet</option>
         </select>
       </div>
-      <div class="field"><textarea name="project" placeholder="Tell us a bit about your project *" required aria-label="Tell us a bit about your project"></textarea></div>
+      <div class="field"><textarea name="challenge" placeholder="Tell us about your growth challenge *" required aria-label="Tell us about your growth challenge"></textarea></div>
       <button class="btn" type="submit">Send it →</button>
       <p class="sent"><strong>Thanks — it's in.</strong> We'll get back to you within two business days.</p>
     </form>
@@ -362,19 +470,26 @@
   <div class="wrap">
     <div class="wordmark">GOOD<br>GROWTH</div>
     <div class="foot-links">
-      <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Work with us</a></nav>
+      <div class="fnav"><a href="#work">Work</a><a href="#services">Services</a><a href="#" data-todo="about-page">About</a><a href="#contact">Work with us</a></div>
       <small>© 2026 Good Growth</small>
     </div>
   </div>
 </footer>
 
 <script>
+// ---- Testimonials: edit quotes here. Bracketed entries are placeholders. ----
+const TESTIMONIALS = [
+  { quote: 'We engaged Lindsay and Good Growth at a critical inflection point for our business, and we started seeing results within weeks.', name: 'Mike Marotti', title: 'CEO', company: 'Personified' },
+  { quote: '[Placeholder client quote about what changed for the business. One or two sentences.]', name: '[Client name]', title: '[Title]', company: 'Bee Clean' },
+  { quote: '[Placeholder client quote about what changed for the business. One or two sentences.]', name: '[Client name]', title: '[Title]', company: 'NMT' },
+  { quote: '[Placeholder client quote about what changed for the business. One or two sentences.]', name: '[Client name]', title: '[Title]', company: '[Company]' }
+];
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Hero fills the screen below the nav. The square's right edge sits on the right edge of the
-  // "Work with us" button (the page margin) and it grows to fill the hero's height, capped at ~45% of the width.
   const nav = document.getElementById('nav');
+
+  // Hero: fills the screen below the nav; the square grows to the hero's height, capped at ~45% of the width.
   const heroWrap = document.querySelector('.hero .wrap');
   const sizeHero = () => {
     if (innerWidth <= 860) { heroWrap.style.removeProperty('--anim'); return; }
@@ -388,28 +503,22 @@
   sizeHero(); addEventListener('resize', sizeHero);
   if (document.fonts) document.fonts.ready.then(sizeHero);
 
-  // Hero logo animation: black swipes up, a thick jagged line chart draws upward, then straightens into the slash.
+  // Hero logo animation: a thick jagged line chart draws upward, then straightens into the slash.
   // The slash is a thick straight stroke clipped to a horizontal band, which gives exactly the logo's parallelogram.
   (() => {
-    const black = document.getElementById('ggBlack');
     const line = document.getElementById('ggLine');
     const box = document.getElementById('logoAnim');
-    // Slash centreline (1000-unit space, from the logo mark), extended past the clip band so the ends cut flat
-    const A = [226.8, 845.3], B = [773.2, 154.7];
-    const SLASH_W = 92.5;           // stroke width that yields the logo slash's thickness
-    const CHART_W = 54;
+    const A = [226.8, 845.3], B = [773.2, 154.7];   // slash centreline, extended past the clip band
+    const SLASH_W = 92.5, CHART_W = 54;
     const chart = [[150,860],[262,690],[352,745],[462,548],[556,612],[664,392],[748,452],[870,135]];
     const slash = chart.map((_, i) => { const t = i / (chart.length - 1); return [A[0] + (B[0]-A[0])*t, A[1] + (B[1]-A[1])*t]; });
     const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     const clamp = t => Math.max(0, Math.min(1, t));
     const setPts = k => line.setAttribute('points', chart.map((p, i) => [p[0] + (slash[i][0]-p[0])*k, p[1] + (slash[i][1]-p[1])*k].join(',')).join(' '));
     const len = () => line.getTotalLength ? line.getTotalLength() : 2000;
-    // Timeline (seconds)
-    const T = { riseStart: .15, riseEnd: .85, drawStart: .75, drawEnd: 1.7, morphStart: 1.85, morphEnd: 2.6 };
+    const T = { drawStart: .3, drawEnd: 1.3, morphStart: 1.45, morphEnd: 2.2 };   // seconds
     let raf, t0;
     function render(sec) {
-      const rise = ease(clamp((sec - T.riseStart) / (T.riseEnd - T.riseStart)));
-      black.setAttribute('transform', `translate(0 ${1000 * (1 - rise)})`);
       const draw = ease(clamp((sec - T.drawStart) / (T.drawEnd - T.drawStart)));
       const morph = ease(clamp((sec - T.morphStart) / (T.morphEnd - T.morphStart)));
       setPts(morph);
@@ -427,14 +536,16 @@
     box.addEventListener('click', play);
   })();
 
-  // Logo = back to the very top (not the hero anchor, which would tuck under the sticky nav)
+  // Brand = back to the very top
   document.getElementById('homeLink').addEventListener('click', e => {
     e.preventDefault();
     history.replaceState(null, '', location.pathname + location.search);
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
+  // Links not built yet (About page, Bee Clean URL) do nothing for now
+  document.querySelectorAll('[data-todo]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
-  // Build marquee rows: enough small/big pairs to always cover the viewport while moving
+  // Paths to growth: build rows, then scroll-linked parallax with each line moving opposite to its neighbour
   const rows = [...document.querySelectorAll('.marquee')].map(el => {
     const pair = `<span class="small">${el.dataset.small}</span><span class="big">${el.dataset.big}</span>`;
     el.innerHTML = pair.repeat(8);
@@ -442,30 +553,22 @@
     return { el, dir: +el.dataset.dir, offset: +el.dataset.offset };
   });
   const flood = document.querySelector('.flood');
-
-  // Scroll-linked parallax: each line moves opposite to its neighbour.
-  // Progress runs 0 → 1 as the section travels from viewport bottom to top.
-  const TRAVEL = 0.55; // fraction of viewport width each row travels across the full pass
+  const TRAVEL = 0.55;
   let target = 0, current = 0, ticking = false;
-
   function measure() {
     const r = flood.getBoundingClientRect();
-    const vh = innerHeight;
-    target = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    target = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
   }
   function frame() {
-    current += (target - current) * 0.12;         // eased follow for a smooth, weighted feel
-    const dist = innerWidth * TRAVEL;
-    const centered = current - 0.5;                // Figma layout = mid-scroll state
-    const scale = innerWidth / 1440;
+    current += (target - current) * 0.12;
+    const dist = innerWidth * TRAVEL, centered = current - 0.5, scale = innerWidth / 1440;
     rows.forEach(({ el, dir, offset }) => {
       const raw = offset * Math.min(1, scale) + dir * centered * dist * 2;
       const w = el.firstElementChild.offsetWidth + el.children[1].offsetWidth + 2 * parseFloat(getComputedStyle(el).columnGap);
-      const x = (((raw % w) + w) % w) - w;         // wrap one pair-width so the edge never shows a gap
+      const x = (((raw % w) + w) % w) - w;
       el.style.transform = `translate3d(${x}px,0,0)`;
     });
-    if (Math.abs(target - current) > 0.0005) requestAnimationFrame(frame);
-    else ticking = false;
+    if (Math.abs(target - current) > 0.0005) requestAnimationFrame(frame); else ticking = false;
   }
   function onScroll() {
     nav.classList.toggle('scrolled', scrollY > 10);
@@ -477,13 +580,91 @@
   addEventListener('resize', onScroll);
   measure(); current = target; ticking = true; frame(); onScroll();
 
+  // Capability cards: one open at a time. Closed cards are lime then white, in order.
+  const cards = [...document.querySelectorAll('.card')];
+  function setCards(openCard) {
+    let n = 0;
+    cards.forEach(c => {
+      const open = c === openCard;
+      c.classList.toggle('open', open);
+      c.setAttribute('aria-expanded', open);
+      c.querySelector('.icon').textContent = open ? '–' : '+';
+      if (open) c.removeAttribute('data-tone'); else c.dataset.tone = n++ === 0 ? 'lime' : 'white';
+    });
+  }
+  cards.forEach(c => c.addEventListener('click', () => { if (!c.classList.contains('open')) setCards(c); }));
+  setCards(cards[0]);
+
+  // Selected work carousel
+  const track = document.getElementById('track');
+  const slides = [...track.children];
+  const dots = document.getElementById('dots');
+  const prev = document.querySelector('.arrow.prev'), next = document.querySelector('.arrow.next');
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Go to project ' + (i + 1));
+    b.addEventListener('click', () => goTo(i));
+    dots.appendChild(b);
+  });
+  const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  // Trailing space so every project (including the last) can snap to the left edge
+  const spacer = document.createElement('div');
+  spacer.setAttribute('aria-hidden', 'true');
+  track.appendChild(spacer);
+  const sizeSpacer = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 32;
+    const padR = parseFloat(getComputedStyle(track).paddingRight) || 0;
+    spacer.style.flex = '0 0 ' + Math.max(0, track.clientWidth - slides[0].offsetWidth - gap - padR) + 'px';
+  };
+  sizeSpacer(); addEventListener('resize', sizeSpacer);
+  const goTo = i => track.scrollTo({ left: Math.max(0, Math.min(i, slides.length - 1)) * step(), behavior: reduce ? 'auto' : 'smooth' });
+  function syncCarousel() {
+    const max = track.scrollWidth - track.clientWidth;
+    const atEnd = track.scrollLeft >= max - 4;
+    const i = atEnd ? slides.length - 1 : Math.round(track.scrollLeft / step());
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = atEnd;
+  }
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+  track.addEventListener('scroll', syncCarousel, { passive: true });
+  addEventListener('resize', syncCarousel);
+  syncCarousel();
+
+  // Testimonials: one quote at a time, pick by client or arrows
+  const qText = document.getElementById('qText'), qLogo = document.getElementById('qLogo');
+  const qBar = document.getElementById('qBar'), qClients = document.getElementById('qClients');
+  const qPrev = document.getElementById('qPrev'), qNext = document.getElementById('qNext');
+  let qi = 0;
+  qBar.style.width = (100 / TESTIMONIALS.length) + '%';
+  TESTIMONIALS.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<b></b><span></span><span></span>`;
+    b.children[0].textContent = t.name; b.children[1].textContent = t.title; b.children[2].textContent = t.company;
+    b.addEventListener('click', () => showQuote(i));
+    qClients.appendChild(b);
+  });
+  function showQuote(i, instant) {
+    qi = i;
+    const t = TESTIMONIALS[i];
+    const apply = () => { qText.textContent = '“' + t.quote + '”'; qLogo.textContent = t.company; qText.classList.remove('out'); };
+    if (instant || reduce) apply(); else { qText.classList.add('out'); setTimeout(apply, 220); }
+    qBar.style.transform = `translateX(${i * 100}%)`;
+    [...qClients.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    qPrev.disabled = i === 0; qNext.disabled = i === TESTIMONIALS.length - 1;
+  }
+  qPrev.addEventListener('click', () => qi > 0 && showQuote(qi - 1));
+  qNext.addEventListener('click', () => qi < TESTIMONIALS.length - 1 && showQuote(qi + 1));
+  showQuote(0, true);
+
   // Sandias rise: as the footer scrolls into view the mountains ease up from ~18% lower into place
   const sandias = document.querySelector('.sandias');
   if (sandias && !reduce) {
     let mTarget = 1, mCur = 1, mTick = false;
     const mMeasure = () => {
       const r = sandias.getBoundingClientRect();
-      // 0 when the strip's top reaches the bottom of the window, 1 at the very bottom of the page
       const start = innerHeight, end = innerHeight - r.height - document.querySelector('footer').offsetHeight;
       mTarget = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
     };
