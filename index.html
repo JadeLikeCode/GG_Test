@@ -54,6 +54,45 @@
   nav .btn { padding: 12px 22px; font-size: 15px; }
   .logo-mark { width: 48px; height: 48px; display: block; }
 
+
+  /* ===== About dropdown (opens from the nav's About link) ===== */
+  .about-trigger { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; font-size: 16px; line-height: 1.4; position: relative; color: #fff; cursor: pointer; }
+  .about-trigger .chev { font-size: 11px; transition: transform .3s ease; display: inline-block; }
+  nav.about-open .about-trigger .chev { transform: rotate(180deg); }
+  .about-trigger::after { content: ''; position: absolute; left: 0; right: 17px; bottom: -2px; height: 1.5px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .about-trigger:hover::after, nav.about-open .about-trigger::after { transform: scaleX(1); }
+  .about-panel { position: absolute; left: 0; right: 0; top: 100%; background: #1c1c21; box-shadow: 0 24px 48px rgba(0,0,0,.25); color: #fff; border-top: 1px solid rgba(255,255,255,.08);
+    clip-path: inset(0 0 100% 0); opacity: 0; pointer-events: none; transition: clip-path .5s cubic-bezier(.65,0,.25,1), opacity .3s ease; }
+  nav.about-open .about-panel { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
+  .about-inner { padding: 64px var(--inset) 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 96px; align-items: start;
+    opacity: 0; transform: translateY(-10px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+  nav.about-open .about-inner { opacity: 1; transform: none; transition-delay: .15s; }
+  .about-copy { max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+  .about-copy .eyebrow-sm { font-size: 15px; font-weight: 400; color: var(--lime); }
+  .about-copy h2 { font-weight: 300; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; }
+  .about-copy p { font-weight: 300; font-size: 18px; line-height: 1.55; color: var(--muted); }
+  .about-copy .ulink { color: #fff; align-self: flex-start; margin-top: 8px; }
+  .team { display: flex; gap: 40px; align-items: flex-end; }
+  .person { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; width: 140px; }
+  .person.lead { width: 190px; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; background: #2e2e35; color: var(--muted); display: grid; place-items: center; font-weight: 300; font-size: 30px; letter-spacing: -0.5px; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .person.lead .avatar { width: 170px; height: 170px; font-size: 40px; box-shadow: 0 0 0 2px var(--lime); }
+  .person b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; }
+  .person span { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+  /* Founder-only version (?about=founder) */
+  .founder { display: none; grid-template-columns: auto minmax(0, 340px); gap: 32px; align-items: center; }
+  .founder .avatar { width: 160px; height: 160px; font-size: 38px; box-shadow: 0 0 0 2px var(--lime); }
+  .founder b { display: block; font-weight: 500; font-size: 18px; line-height: 1.3; }
+  .founder .role { display: block; font-size: 14px; color: var(--muted); margin: 2px 0 14px; }
+  .founder p { font-weight: 300; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  body.about-founder .team { display: none; }
+  body.about-founder .founder { display: grid; }
+  .about-scrim { position: fixed; inset: 0; background: rgba(19,19,22,.45); opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 40; }
+  body.about-is-open .about-scrim { opacity: 1; pointer-events: auto; }
+  @media (max-width: 1200px) { .about-inner { gap: 56px; } .team { gap: 24px; } .person { width: 120px; } .person.lead { width: 160px; } .avatar { width: 100px; height: 100px; } .person.lead .avatar { width: 140px; height: 140px; } }
+  @media (max-width: 1020px) { .about-inner { grid-template-columns: 1fr; } }
+
   /* Hero — all black. Fills the viewport below the nav; square sized in JS. */
   .hero { background: var(--ink); color: #fff; }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) var(--anim, 420px); column-gap: 80px; align-items: center; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-top: 56px; padding-bottom: 56px; }
@@ -214,6 +253,7 @@
   @media (max-width: 860px) {
     :root { --pad: 24px; --inset: 24px; --nav-h: 88px; }
     nav .links > a:not(.btn) { display: none; }
+    .about-trigger, .about-panel { display: none; }
     nav .wrap { padding-top: 20px; padding-bottom: 20px; }
     .brand span { font-size: 18px; }
     .hero .wrap { grid-template-columns: 1fr; row-gap: 40px; min-height: 0; padding-top: 40px; padding-bottom: 80px; }
@@ -278,11 +318,39 @@
     <div class="links">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#" data-todo="about-page">About</a>
+      <button class="about-trigger" type="button" id="aboutTrigger" aria-expanded="false" aria-controls="aboutPanel">About <span class="chev" aria-hidden="true">▾</span></button>
       <a class="btn lime" href="#contact">Work with us</a>
     </div>
   </div>
+  <!-- About dropdown. Two versions: team (default) and founder-only (add ?about=founder to the URL).
+       Swap the initials for photos: <div class="avatar"><img src="assets/team-lindsay.jpg" alt="Lindsay Noyes"></div> -->
+  <div class="about-panel" id="aboutPanel" role="region" aria-label="About Good Growth">
+    <div class="about-inner">
+      <div class="about-copy">
+        <p class="eyebrow-sm">About Good Growth</p>
+        <h2>A senior team that gets to know your business.</h2>
+        <p>We help founders and executive teams sharpen sales strategy, clarify positioning, then build a brand and materials to match their ambitions. You work directly with the people doing the work.</p>
+        <p>Together we bring 50+ years of experience in strategy, marketing, design and partnerships. When a project calls for more, we bring in trusted creative and strategic partners.</p>
+        <a class="ulink" href="#contact" data-close-about>Work with us →</a>
+      </div>
+
+      <div class="team">
+        <div class="person lead"><div class="avatar">LN</div><div><b>Lindsay Noyes</b><span>Founder &amp; Principal</span></div></div>
+        <div class="person"><div class="avatar">JB</div><div><b>Jade Bayonet</b><span>Design Director</span></div></div>
+        <div class="person"><div class="avatar">RO</div><div><b>Rosie Ortega</b><span>Client Success Lead</span></div></div>
+      </div>
+
+      <div class="founder">
+        <div class="avatar">LN</div>
+        <div>
+          <b>Lindsay Noyes</b><span class="role">Founder &amp; Principal</span>
+          <p>A business and marketing strategist who has led accounts, campaigns and messaging for Fortune 500 brands. Most recently COO of an animal health and biotech agency, where she helped scale the business from $3M to $12M in two years. Born and raised in ABQ.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </nav>
+<div class="about-scrim" id="aboutScrim" aria-hidden="true"></div>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
@@ -470,7 +538,7 @@
   <div class="wrap">
     <div class="wordmark">GOOD<br>GROWTH</div>
     <div class="foot-links">
-      <div class="fnav"><a href="#work">Work</a><a href="#services">Services</a><a href="#" data-todo="about-page">About</a><a href="#contact">Work with us</a></div>
+      <div class="fnav"><a href="#work">Work</a><a href="#services">Services</a><a href="#" data-open-about>About</a><a href="#contact">Work with us</a></div>
       <small>© 2026 Good Growth</small>
     </div>
   </div>
@@ -534,6 +602,31 @@ const TESTIMONIALS = [
     }
     if (reduce) render(99); else play();
     box.addEventListener('click', play);
+  })();
+
+
+  // About dropdown: opens on hover (desktop) or click (touch/keyboard); closes on leave, Esc, or click outside
+  (() => {
+    const trigger = document.getElementById('aboutTrigger');
+    const panel = document.getElementById('aboutPanel');
+    const scrim = document.getElementById('aboutScrim');
+    if (new URLSearchParams(location.search).get('about') === 'founder') document.body.classList.add('about-founder');
+    let closeTimer;
+    const open = () => { clearTimeout(closeTimer); nav.classList.add('about-open'); document.body.classList.add('about-is-open'); trigger.setAttribute('aria-expanded', 'true'); };
+    const close = () => { clearTimeout(closeTimer); nav.classList.remove('about-open'); document.body.classList.remove('about-is-open'); trigger.setAttribute('aria-expanded', 'false'); };
+    const closeSoon = () => { clearTimeout(closeTimer); closeTimer = setTimeout(close, 180); };
+    const canHover = matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      trigger.addEventListener('mouseenter', open);
+      trigger.addEventListener('mouseleave', closeSoon);
+      panel.addEventListener('mouseenter', open);
+      panel.addEventListener('mouseleave', closeSoon);
+    }
+    trigger.addEventListener('click', () => nav.classList.contains('about-open') && !canHover ? close() : open());
+    scrim.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.querySelectorAll('[data-close-about]').forEach(a => a.addEventListener('click', close));
+    document.querySelectorAll('[data-open-about]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
   })();
 
   // Brand = back to the very top
